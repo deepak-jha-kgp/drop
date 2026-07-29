@@ -3,90 +3,57 @@
 </p>
 
 <p align="center">
-  <a href="https://lemma.work"><img alt="Built with Lemma" src="https://img.shields.io/badge/built%20with-Lemma-111318?style=flat-square"></a>
-  <img alt="Human in the loop" src="https://img.shields.io/badge/agents-in%20the%20loop-7c3aed?style=flat-square">
-  <img alt="Durable state" src="https://img.shields.io/badge/state-durable-111318?style=flat-square">
+  <a href="https://lemma.work/import/github/deepak-jha-kgp/drop"><img alt="Run on Lemma" src="https://img.shields.io/badge/Run_on_Lemma-111111?style=for-the-badge"></a>
+  <a href="https://github.com/deepak-jha-kgp/drop/fork"><img alt="Fork and make it yours" src="https://img.shields.io/badge/Fork_and_make_it_yours-F4F1EA?style=for-the-badge&amp;logo=github&amp;logoColor=111111"></a>
 </p>
 
-<p align="center">
-  <strong>Forward anything from Telegram and watch it become durable, searchable memory.</strong><br/>
-  <sub>A capture stream with a background curator that titles, summarizes, tags, and files what you send.</sub>
+<p align="center">A Telegram capture box that cleans up what you send and makes it possible to find again.</p>
+
+## Why it exists
+
+People send themselves links, screenshots, voice notes, and half-finished thoughts because capture has to be fast. The problem comes later: the saved pile has no useful title, no context, and no reliable way to search it.
+
+Drop keeps Telegram as the quick front door, then gives the saved material a quiet place to live.
+
+## What it does
+
+- Accept links, notes, and other captures from Telegram.
+- Save the original item before any background work begins.
+- Create a useful title, summary, tags, and filing information.
+- Keep an event trail for what happened to the item.
+- Browse and search the collection from the Drop app.
+
+## What a normal use looks like
+
+You forward a long article from your phone with the note “use this for onboarding.” Drop saves the link immediately, adds a clear title and summary, and files it with the onboarding material. Weeks later, the note and the article are still together.
+
+## How it is built on Lemma
+
+This repository contains the pod itself, not just a screenshot or a prompt. The interface and the parts that do the work are installed together.
+
+- `surfaces/telegram/` — The fast capture entrance.
+- `tables/` — Saved items and the events that happened to them.
+- `agents/` — One agent helps retrieve the collection; the curator cleans up and files new captures.
+- `functions/` — Save the original item first, then finalize the title, summary, and filing details.
+- `schedules/` — Start curation when a new capture appears.
+- `apps/drop/` — The searchable collection people return to later.
+
+The files in this repo contain the structure and instructions. Your private records, connected accounts, credentials, and deployed URLs are added after import.
+
+## Run it on Lemma
+
+<p>
+  <a href="https://lemma.work/import/github/deepak-jha-kgp/drop"><img alt="Run on Lemma" src="https://img.shields.io/badge/Run_on_Lemma-111111?style=for-the-badge"></a>
 </p>
 
+The button opens Lemma's import flow for this exact GitHub repository:
 
+`https://lemma.work/import/github/deepak-jha-kgp/drop`
 
-## The product loop
+Connect your own Telegram bot, send one item, and confirm that it appears in the app. The repo contains no bot token or personal captures.
 
-<table>
-  <tr>
-    <td align="center" width="25%">
-      <strong>01</strong><br/>
-      Drop from Telegram or app
-    </td>
-    <td align="center" width="25%">
-      <strong>02</strong><br/>
-      Persist raw capture
-    </td>
-    <td align="center" width="25%">
-      <strong>03</strong><br/>
-      Curate in background
-    </td>
-    <td align="center" width="25%">
-      <strong>04</strong><br/>
-      Search, pin, or archive
-    </td>
-  </tr>
-</table>
-
-```mermaid
-flowchart LR
-  A["Telegram / app"] --> B["Raw durable capture"]
-  B --> C["Background curator"]
-  C --> D["Title + summary + tags"]
-  D --> E["Searchable memory stream"]
-```
-
-## Why this is a Lemma pod
-
-<table>
-<tr>
-    <td width="50%" valign="top">
-      <h3>Zero-friction intake</h3>
-      <p>Send a note, link, photo, or voice capture before deciding where it belongs.</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>Durable first</h3>
-      <p>The raw item and capture event are written before background interpretation begins.</p>
-    </td>
-  </tr>
-<tr>
-    <td width="50%" valign="top">
-      <h3>Visible curation</h3>
-      <p>Watch a capture move from raw to titled, summarized, tagged, and filed.</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>Searchable memory</h3>
-      <p>Native files and structured records make the collection useful from app or agent.</p>
-    </td>
-  </tr>
-</table>
-
-This repository is a complete Lemma pod bundle: state, agent instructions, deterministic functions, workflows or schedules, permissions, application metadata, and the interface people actually use. The useful unit is the running system—not an isolated prompt or demo page.
-
-## What is inside
-
-| Layer | Role |
-| --- | --- |
-| **App** | The calm, purpose-built surface people operate |
-| **Agents** | Judgment, research, drafting, or review with explicit instructions |
-| **Tables** | Durable state that survives every conversation and run |
-| **Functions** | Deterministic writes and guarded side effects |
-| **Workflows / schedules** | The continuing loop that notices and acts |
-| **Files** | Native knowledge and artifacts when the pod needs them |
-
-## Run it
-
-### Import the pod
+<details>
+<summary>Import from the command line</summary>
 
 ```bash
 git clone https://github.com/deepak-jha-kgp/drop.git
@@ -96,48 +63,30 @@ lemma pods import . --dry-run
 lemma pods import .
 ```
 
-Connector accounts, credentials, member IDs, live records, and uploaded file bytes are intentionally not stored in this repository. Configure those in your own Lemma environment after import.
+</details>
 
-## Repository map
+## Make it yours
 
-```text
-.
-├── pod.json                 # pod identity
-├── tables/                  # durable state
-├── functions/               # deterministic operations
-├── agents/                  # specialist instructions + permissions
-├── workflows/               # multi-step processes, when used
-├── schedules/               # time/event triggers, when used
-├── apps/                    # deployed application bundle
-├── docs/                    # visuals + implementation notes
-└── README.md
-```
+You do not need to keep this pod exactly as it is.
 
-Not every pod needs every resource type. The bundle only includes the machinery required by this product loop.
+1. [Fork the repository](https://github.com/deepak-jha-kgp/drop/fork).
+2. Change the instructions, app, tables, or rules for the way you work.
+3. Import your fork with `https://lemma.work/import/github/<your-github-name>/<your-repo>`.
+4. When it is useful, [show your version here](https://github.com/deepak-jha-kgp/drop/issues/new?template=show-your-version.yml&title=%5BRemix%5D+) with one screenshot and a short note about what changed.
 
-## Trust boundary
+If this pod saved you from rebuilding the same thing, star the repo so the useful versions are easier to find.
 
-- Agent work lands in durable, inspectable state.
-- Sensitive outside actions remain guarded by application or approval logic.
-- Credentials and connected accounts never belong in the repository.
-- Human decisions are part of the system, not an exception path.
-
-## Go deeper
+## Repository guide
 
 - [Implementation notes](./docs/implementation-notes.md)
 - [Social preview](./docs/social-preview.jpg)
-- [Build on Lemma](https://lemma.work)
+- [Contributing](./CONTRIBUTING.md)
+- [Security](./SECURITY.md)
 
 ## Share
 
 <p>
-  <a href="https://twitter.com/intent/tweet?text=Drop%20%E2%80%94%20Forward%20anything%20from%20Telegram%20and%20watch%20it%20become%20durable%2C%20searchable%20memory.&url=https%3A%2F%2Fgithub.com%2Fdeepak-jha-kgp%2Fdrop"><img alt="Share on X" src="https://img.shields.io/badge/Share_on_X-111318?style=for-the-badge&logo=x"></a>
-  <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2Fdeepak-jha-kgp%2Fdrop"><img alt="Share on LinkedIn" src="https://img.shields.io/badge/Share_on_LinkedIn-0A66C2?style=for-the-badge&logo=linkedin"></a>
-  <a href="https://bsky.app/intent/compose?text=Drop%20%E2%80%94%20Forward%20anything%20from%20Telegram%20and%20watch%20it%20become%20durable%2C%20searchable%20memory.%20https%3A%2F%2Fgithub.com%2Fdeepak-jha-kgp%2Fdrop"><img alt="Share on Bluesky" src="https://img.shields.io/badge/Share_on_Bluesky-1185FE?style=for-the-badge&logo=bluesky&logoColor=white"></a>
-</p>
-
----
-
-<p align="center">
-  <sub>People use the app. Agents work through the system. The result stays.</sub>
+  <a href="https://twitter.com/intent/tweet?text=Drop%3A%20A%20Telegram%20capture%20box%20that%20cleans%20up%20what%20you%20send%20and%20makes%20it%20possible%20to%20find%20again.&amp;url=https%3A%2F%2Fgithub.com%2Fdeepak-jha-kgp%2Fdrop"><img alt="Share on X" src="https://img.shields.io/badge/Share_on_X-111111?style=for-the-badge&amp;logo=x"></a>
+  <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2Fdeepak-jha-kgp%2Fdrop"><img alt="Share on LinkedIn" src="https://img.shields.io/badge/Share_on_LinkedIn-0A66C2?style=for-the-badge&amp;logo=linkedin"></a>
+  <a href="https://bsky.app/intent/compose?text=Drop%3A%20A%20Telegram%20capture%20box%20that%20cleans%20up%20what%20you%20send%20and%20makes%20it%20possible%20to%20find%20again.%20https%3A%2F%2Fgithub.com%2Fdeepak-jha-kgp%2Fdrop"><img alt="Share on Bluesky" src="https://img.shields.io/badge/Share_on_Bluesky-1185FE?style=for-the-badge&amp;logo=bluesky&amp;logoColor=white"></a>
 </p>
