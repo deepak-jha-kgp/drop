@@ -1,0 +1,31 @@
+{
+  "name": "vault_events",
+  "primary_key_column": "id",
+  "enable_rls": true,
+  "visibility": "POD",
+  "columns": [
+    {
+      "name": "item_id",
+      "type": "UUID",
+      "required": true,
+      "foreign_key": { "references": "vault_items.id" }
+    },
+    {
+      "name": "event_type",
+      "type": "ENUM",
+      "required": true,
+      "default": "captured",
+      "options": ["captured", "classified", "needs_review", "pinned", "unpinned", "archived", "restored", "note", "failed"]
+    },
+    {
+      "name": "actor",
+      "type": "ENUM",
+      "required": true,
+      "default": "system",
+      "options": ["human", "surface_agent", "curator_agent", "function", "system"]
+    },
+    { "name": "note", "type": "TEXT", "max_length": 2000 },
+    { "name": "metadata", "type": "JSON" }
+  ],
+  "config": {}
+}

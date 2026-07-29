@@ -1,0 +1,16 @@
+{
+  "title": "Designing data-triggered Telegram agents",
+  "text": "Build tiny products where a Telegram message becomes a durable record, a datastore trigger wakes a specialist agent, and one focused HTML page shows the evolving state.",
+  "content_type": "text",
+  "source_type": "telegram",
+  "source_label": "Drop smoke test",
+  "source_uri": "telegram://smoke/2026-07-27-drop-01",
+  "tags": [],
+  "summary": "",
+  "target": "inbox",
+  "classification": {},
+  "source_payload": {
+    "surface": "telegram",
+    "smoke_test": true
+  }
+}

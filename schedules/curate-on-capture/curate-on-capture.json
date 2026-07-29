@@ -1,0 +1,12 @@
+{
+  "name": "curate-on-capture",
+  "schedule_type": "DATASTORE",
+  "config": {
+    "datastore": "vault_items",
+    "operations": ["INSERT"]
+  },
+  "agent_name": "vault-curator-agent",
+  "is_active": true,
+  "visibility": "POD"
+}
+

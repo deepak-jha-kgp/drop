@@ -1,0 +1,41 @@
+{
+  "grants": [
+    {
+      "resource_type": "datastore_table",
+      "resource_name": "vault_items",
+      "permission_ids": [
+        "datastore.table.read",
+        "datastore.record.read"
+      ]
+    },
+    {
+      "resource_type": "datastore_table",
+      "resource_name": "vault_events",
+      "permission_ids": [
+        "datastore.table.read",
+        "datastore.record.read"
+      ]
+    },
+    {
+      "resource_type": "folder",
+      "resource_name": "/inbox",
+      "permission_ids": [
+        "folder.read"
+      ]
+    },
+    {
+      "resource_type": "folder",
+      "resource_name": "/vault",
+      "permission_ids": [
+        "folder.read"
+      ]
+    },
+    {
+      "resource_type": "function",
+      "resource_name": "finalize_item",
+      "permission_ids": [
+        "function.execute"
+      ]
+    }
+  ]
+}

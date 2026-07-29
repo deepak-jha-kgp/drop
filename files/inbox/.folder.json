@@ -1,0 +1,4 @@
+{
+  "description": "Shared capture postbox. Newly forwarded or manually saved items land here before or during classification.",
+  "visibility": "POD"
+}

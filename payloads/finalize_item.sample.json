@@ -1,0 +1,15 @@
+{
+  "item_id": "REPLACE_WITH_ITEM_ID",
+  "title": "Lemma product framing notes",
+  "summary": "A compact note about making agent work visible through durable pod state and purpose-built apps.",
+  "tags": ["lemma", "product", "agents"],
+  "content_type": "text",
+  "confidence": 0.94,
+  "rationale": "The note is explicitly about Lemma product positioning and agent-app interaction.",
+  "why_it_matters": "Useful when refining launch copy or deciding how an agent app should expose its work.",
+  "entities": [
+    { "name": "Lemma", "type": "product" }
+  ],
+  "needs_review": false
+}
+

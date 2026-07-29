@@ -1,0 +1,19 @@
+{
+  "title": "Flight receipt and visa note",
+  "text": "Forwarded from Telegram: Air India receipt for Delhi to Berlin. Keep with visa paperwork and reimbursement notes.",
+  "content_type": "text",
+  "source_type": "telegram",
+  "source_label": "Telegram DM",
+  "source_uri": "telegram://message/example-flight-receipt",
+  "tags": ["travel", "receipt", "visa", "reimbursement"],
+  "summary": "Air India flight receipt connected to visa paperwork and reimbursement.",
+  "target": "vault",
+  "classification": {
+    "rationale": "The message is a clear travel receipt with durable reference value.",
+    "confidence": 0.86
+  },
+  "source_payload": {
+    "surface": "telegram",
+    "example": true
+  }
+}

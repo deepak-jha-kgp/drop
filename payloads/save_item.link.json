@@ -1,0 +1,15 @@
+{
+  "title": "Article on durable agent memory",
+  "url": "https://example.com/agent-memory",
+  "text": "Interesting article on memory as durable state for agents. Save for Lemma positioning.",
+  "content_type": "link",
+  "source_type": "telegram",
+  "source_label": "Forwarded link",
+  "tags": ["reading", "agents", "memory", "lemma"],
+  "summary": "Article about durable memory/state for agents, relevant to Lemma positioning.",
+  "target": "vault",
+  "classification": {
+    "rationale": "Reference material with a clear topic and future retrieval value.",
+    "confidence": 0.8
+  }
+}

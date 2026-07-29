@@ -1,0 +1,18 @@
+{
+  "name": "vault-agent",
+  "description": "Telegram-facing Drop agent: captures forwarded material immediately and retrieves previously curated memories.",
+  "instruction": { "$file": "instruction.md" },
+  "toolsets": ["POD"],
+  "permissions": { "grants": [
+    { "resource_type": "function", "resource_name": "save_item",
+      "permission_ids": ["function.read", "function.execute"] },
+    { "resource_type": "datastore_table", "resource_name": "vault_items",
+      "permission_ids": ["datastore.table.read", "datastore.record.read", "datastore.record.write"] },
+    { "resource_type": "datastore_table", "resource_name": "vault_events",
+      "permission_ids": ["datastore.table.read", "datastore.record.read"] },
+    { "resource_type": "folder", "resource_name": "/inbox",
+      "permission_ids": ["folder.read", "folder.write"] },
+    { "resource_type": "folder", "resource_name": "/vault",
+      "permission_ids": ["folder.read", "folder.write"] }
+  ] }
+}

@@ -1,0 +1,22 @@
+{
+  "grants": [
+    {
+      "resource_type": "datastore_table",
+      "resource_name": "vault_items",
+      "permission_ids": [
+        "datastore.table.read",
+        "datastore.record.read",
+        "datastore.record.write"
+      ]
+    },
+    {
+      "resource_type": "datastore_table",
+      "resource_name": "vault_events",
+      "permission_ids": [
+        "datastore.table.read",
+        "datastore.record.read",
+        "datastore.record.write"
+      ]
+    }
+  ]
+}

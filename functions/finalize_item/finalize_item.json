@@ -1,0 +1,19 @@
+{
+  "name": "finalize_item",
+  "description": "Apply the curator's structured classification to a captured item and append its audit event.",
+  "type": "API",
+  "code": { "$file": "code.py" },
+  "permissions": { "grants": [
+    {
+      "resource_type": "datastore_table",
+      "resource_name": "vault_items",
+      "permission_ids": ["datastore.table.read", "datastore.record.read", "datastore.record.write"]
+    },
+    {
+      "resource_type": "datastore_table",
+      "resource_name": "vault_events",
+      "permission_ids": ["datastore.table.read", "datastore.record.read", "datastore.record.write"]
+    }
+  ] }
+}
+
