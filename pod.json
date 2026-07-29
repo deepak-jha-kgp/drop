@@ -1,5 +1,5 @@
 {
   "name": "verb-save-vault",
   "description": "Drop — forward anything from Telegram and watch a background curator turn it into a durable, searchable memory.",
-  "format_version": 1
+  "format_version": 3
 }
