@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./docs/social-preview.svg" alt="Drop — Forward anything from Telegram and watch it become durable, searchable memory." width="100%"/>
+  <img src="./docs/social-preview.jpg" alt="Drop — send it once, find it later, keep the context." width="100%"/>
 </p>
 
 <p align="center">
@@ -125,7 +125,7 @@ Not every pod needs every resource type. The bundle only includes the machinery 
 ## Go deeper
 
 - [Implementation notes](./docs/implementation-notes.md)
-- [Social card source](./docs/social-preview.svg)
+- [Social preview](./docs/social-preview.jpg)
 - [Build on Lemma](https://lemma.work)
 
 ## Share
